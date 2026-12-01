@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+/* GLOBAL STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --accent: #38bdf8;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* NAVBAR */
+header {
+    background: var(--card);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+#menu {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #cbd5e1;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #0f172a;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    background: #7dd3fc;
+}
+
+/* COMMON SECTIONS */
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: var(--accent);
+}
+
+/* ABOUT */
+.about-content {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 18px;
+}
+
+/* SKILLS */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.skill {
+    background: var(--card);
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.skill:hover {
+    transform: translateY(-8px);
+    color: var(--accent);
+}
+
+/* PROJECTS */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.project {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.project:hover {
+    transform: translateY(-8px);
+}
+
+.project h3 {
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.project p {
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+/* CONTACT */
+.contact-content {
+    max-width: 600px;
+    margin: auto;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea {
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 16px;
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: var(--card);
+    text-align: center;
+    padding: 20px;
+    color: #cbd5e1;
+}
+
+/* THEME BUTTON */
+.theme-btn {
+    background: transparent;
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--card);
+        padding: 20px;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    #menu {
+        display: block;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero h3 {
+        font-size: 21px;
+    }
+
+    .container {
+        width: 90%;
+    }
+}
+
+/* LIGHT THEME */
+body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+}
+
+body.light .hero p,
+body.light .about-content,
+body.light .project p {
+    color: #475569;
+}
+
+body.light footer {
+    color: #475569;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <nav class="container">
+        <div class="logo">MyPortfolio.</div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div style="display:flex;gap:15px;align-items:center">
+            <button class="theme-btn" id="themeBtn">☀️</button>
+            <div id="menu">☰</div>
+        </div>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <h3>Hello, I'm</h3>
+            <h1><span>Your Name</span></h1>
+            <h3>I'm a Web Developer</h3>
+            <p>
+                I create beautiful, responsive and user-friendly
+                websites using modern web technologies.
+                Welcome to my personal portfolio!
+            </p>
+            <a href="#projects" class="btn">View My Work</a>
+            <a href="#contact" class="btn">Hire Me</a>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <div class="about-content">
+            <p>
+                Hello! I'm a passionate web developer who loves
+                creating websites and web applications.
+
+                I enjoy learning new technologies, solving problems
+                and building creative digital experiences.
+
+                My goal is to become a professional developer
+                and create useful projects.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <div class="container">
+        <h2 class="section-title">My <span>Skills</span></h2>
+
+        <div class="skills-grid">
+            <div class="skill">HTML5</div>
+            <div class="skill">CSS3</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">Bootstrap</div>
+            <div class="skill">React</div>
+            <div class="skill">Python</div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="container">
+        <h2 class="section-title">My <span>Projects</span></h2>
+
+        <div class="projects-grid">
+
+            <div class="project">
+                <h3>Portfolio Website</h3>
+                <p>
+                    A personal responsive portfolio website
+                    created using HTML, CSS and JavaScript.
+                </p>
+                <a href="#contact" class="btn">Know More</a>
+            </div>
+
+            <div class="project">
+                <h3>Weather App</h3>
+                <p>
+                    A weather application that displays
+                    weather information using an API.
+                </p>
+                <a href="#contact" class="btn">Know More</a>
+            </div>
+
+            <div class="project">
+                <h3>Landing Page</h3>
+                <p>
+                    A modern and attractive landing page
+                    with a responsive design.
+                </p>
+                <a href="#contact" class="btn">Know More</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title">Contact <span>Me</span></h2>
+
+        <div class="contact-content">
+            <form id="contactForm">
+                <input type="text" id="name"
+                    placeholder="Your Name" required>
+
+                <input type="email" id="email"
+                    placeholder="Your Email" required>
+
+                <textarea id="message"
+                    placeholder="Your Message" required></textarea>
+
+                <button type="submit" class="btn">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Your Name | All Rights Reserved.</p>
+</footer>
+
+<script>
+// MOBILE MENU
+const menu = document.getElementById("menu");
+const navLinks = document.getElementById("navLinks");
+
+menu.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+
+// CLOSE MENU AFTER CLICK
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+    });
+});
+
+// DARK / LIGHT MODE
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+
+    themeBtn.textContent =
+        document.body.classList.contains("light")
+        ? "🌙" : "☀️";
+});
+
+// CONTACT FORM
+document.getElementById("contactForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    alert(
+        "Thank you " + name +
+        "! Your message has been received.\n" +
+        "Email: " + email
+    );
+
+    this.reset();
+});
+
+// SIMPLE SCROLL ANIMATION
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+        }
+    });
+}, { threshold: 0.1 });
+
+sections.forEach(section => {
+    section.style.opacity = "0";
+    section.style.transform = "translateY(30px)";
+    section.style.transition = "all 0.7s ease";
+    observer.observe(section);
+});
+</script>
+
+</body>
+</html>
